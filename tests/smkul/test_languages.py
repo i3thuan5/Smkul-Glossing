@@ -26,6 +26,11 @@ class TestCode(unittest.TestCase):
     def test_台臺異體字(self):
         self.assertEqual(languages.code("魯凱", "霧台"), "dru-x-ngdr")
 
+    def test_目錄已經是語言別全名(self):
+        self.assertEqual(languages.code("排灣", "中排灣語"), "pwn-x-pnvn")
+        self.assertEqual(languages.code("太魯閣", "太魯閣語"), "trv-x-truku")
+        self.assertEqual(languages.code("魯凱", "霧台魯凱語"), "dru-x-ngdr")
+
     def test_查不到代號回空字串(self):
         self.assertEqual(languages.code("阿美", "不存在"), "")
 

@@ -39,6 +39,8 @@ def _candidates(ethnic, variant):
         names = [ethnic + "語"]
     else:
         names = [variant + ethnic + "語", variant + "語"]
+    # 1151211 版語料的目錄已經是語言別全名(「中排灣語」「霧台魯凱語」)。
+    names.append(variant)
     out = []
     for name in names:
         out.append(name)
